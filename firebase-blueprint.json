@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "format": "email", "description": "User's email" },
+        "photoURL": { "type": "string", "format": "uri", "description": "User's profile photo URL" },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "Last login timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Design": {
+      "title": "Neumorphic Design",
+      "description": "A saved neumorphic design configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique design ID" },
+        "uid": { "type": "string", "description": "Owner's UID" },
+        "name": { "type": "string", "description": "Name of the design" },
+        "color": { "type": "string", "description": "Base hex color" },
+        "size": { "type": "integer", "description": "Element size in px" },
+        "radius": { "type": "integer", "description": "Border radius in px" },
+        "distance": { "type": "integer", "description": "Shadow distance in px" },
+        "intensity": { "type": "number", "description": "Shadow intensity (0-1)" },
+        "blur": { "type": "integer", "description": "Shadow blur in px" },
+        "shape": { "type": "string", "enum": ["flat", "concave", "convex", "pressed"] },
+        "curvature": { "type": "number", "description": "Surface curvature (0-1)" },
+        "hoverEffect": { "type": "boolean", "description": "Whether hover effect is enabled" },
+        "activeEffect": { "type": "boolean", "description": "Whether active effect is enabled" },
+        "useVariables": { "type": "boolean", "description": "Whether to use CSS variables" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "name", "color", "size", "radius", "distance", "intensity", "blur", "shape"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/designs/{designId}": {
+      "schema": "Design",
+      "description": "Saved neumorphic designs."
+    }
+  }
+}
